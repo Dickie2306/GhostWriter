@@ -1,7 +1,7 @@
 {
   "name": "ghostwriter",
   "version": "1.0.0",
-  "description": "Learns your writing voice from your blog posts & drafts new ones that sound like you!",
+  "description": "Learns your writing voice from your blog posts, drafts new ones that sound like you, & builds them into pages for your site!",
   "license": "MIT",
   "author": "Michael Dickerson",
   "repository": {

@@ -12,6 +12,6 @@ server/.env
 
 # Local-only files
 HOW_TO_RUN.md
-Screenshots/
+/Screenshots/
 .claude/
 .DS_Store

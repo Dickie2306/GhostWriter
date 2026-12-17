@@ -1,6 +1,6 @@
 # GhostWriter
 
-Learns your writing voice from your blog posts & drafts new ones that sound like you!
+Learns your writing voice from your blog posts, drafts new ones that sound like you, & builds them into pages for your site!
 
 GhostWriter studies the posts you've already published, distills your style into a voice profile you can read and edit, then writes new drafts in that voice from a short brief. A built-in auditor checks every draft against your profile, a linter enforces your hard rules, and **GhostBuilder** turns the finished draft into an HTML page styled like your own site.
 
@@ -92,6 +92,7 @@ Restart GhostWriter after changing `server/.env`.
 
 - **"Failed to authenticate" or "OAuth session expired"**: your Claude Code sign-in expired. Run `claude`, type `/login`, sign in again, then type `/exit`. No need to restart GhostWriter.
 - **Nothing happens at `localhost:3117`**: make sure the `npm start` window is still open and running.
+- **npm warns that `fsevents` has install scripts**: that's an optional macOS file watcher used only by `npm run dev`. `npm run build` and `npm start` don't need it, so you can ignore the warning.
 - **A template upload fails**: the error names a log file in `data/templates/` showing exactly what went wrong.
 
 ## Disclaimer
