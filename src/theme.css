@@ -1,0 +1,123 @@
+/* Theme tokens. The ONLY place colors, fonts, spacing, radii, borders, and
+   glow effects are defined. Components reference var(--token) exclusively.
+   Palette, fonts, and glow recipes mirror michaeldickerson.dev exactly.
+
+   Structure: shared tokens live on :root; each theme is a [data-theme]
+   block that sets only the colors that differ. Adding another theme is
+   adding one more block. */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('./assets/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* neon accents — md.dev, shared by all themes */
+  --cyan: oklch(78% 0.17 200);
+  --cyan-bright: oklch(85% 0.17 195);
+  --blue: oklch(68% 0.18 255);
+  --purple: oklch(72% 0.18 300);
+  --pink: oklch(72% 0.2 340);
+  --green: oklch(74% 0.16 150);
+  --coral: oklch(74% 0.16 30);
+  --amber: oklch(80% 0.15 85);
+
+  --accent: var(--cyan);
+  --accent-hover: var(--cyan-bright);
+  --danger: var(--coral);
+  --danger-bg: oklch(74% 0.16 30 / 0.1);
+  --warn-bg: oklch(80% 0.15 85 / 0.1);
+  --ok: var(--green);
+
+  /* glow recipes — md.dev button/link hovers */
+  --glow-cyan: 0 0 18px oklch(78% 0.17 200 / 0.18), inset 0 0 12px oklch(78% 0.17 200 / 0.06);
+  --glow-blue: 0 0 22px oklch(68% 0.18 255 / 0.25), inset 0 0 14px oklch(68% 0.18 255 / 0.08);
+  --glow-purple: 0 0 22px oklch(72% 0.18 300 / 0.25), inset 0 0 14px oklch(72% 0.18 300 / 0.08);
+  --glow-pink: 0 0 22px oklch(72% 0.2 340 / 0.25), inset 0 0 14px oklch(72% 0.2 340 / 0.08);
+  --glow-green: 0 0 22px oklch(74% 0.16 150 / 0.25), inset 0 0 14px oklch(74% 0.16 150 / 0.08);
+  --glow-coral: 0 0 22px oklch(74% 0.16 30 / 0.25), inset 0 0 14px oklch(74% 0.16 30 / 0.08);
+  --glow-text: 0 0 18px oklch(78% 0.17 200 / 0.5);
+
+  /* type */
+  --font-head: 'Space Grotesk', -apple-system, sans-serif;
+  --font-ui: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-prose: var(--font-ui); /* draft, audit & revised text: DM Sans */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+
+  /* spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* layout */
+  --content-width: 980px;
+  --nav-pad-y: 20px;
+  --nav-pad-x: 28px;
+  --toggle-size: 40px;
+  --toggle-icon: 16px;
+  --card-pad: 24px;
+  --accent-edge: 2px;
+
+  /* shape & motion — md.dev */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Per-tab accent: drives each page's card edge and ambient glow. */
+:root { --tab-accent: var(--cyan); }
+:root[data-tab='write'] { --tab-accent: var(--cyan); }
+:root[data-tab='build'] { --tab-accent: var(--blue); }
+:root[data-tab='corpus'] { --tab-accent: var(--green); }
+:root[data-tab='profile'] { --tab-accent: var(--purple); }
+
+:root[data-theme='dark'] {
+  --bg: oklch(11% 0.008 240);
+  --bg-raised: oklch(15% 0.01 240);
+  --bg-card: oklch(17% 0.01 240);
+  --bg-inset: oklch(9% 0.008 240);
+  --shadow-card: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 10px 30px oklch(0% 0 0 / 0.35);
+  --ambient: 14%;
+  --border: oklch(100% 0 0 / 0.08);
+  --border-strong: oklch(100% 0 0 / 0.13);
+  --text: oklch(91% 0.005 75);
+  --text-dim: oklch(60% 0.008 240);
+  --text-faint: oklch(45% 0.008 240);
+  --warn: var(--amber);
+}
+
+/* Light theme — values lifted from michaeldickerson.dev's light block. */
+:root[data-theme='light'] {
+  --bg: oklch(97% 0.004 75);
+  --bg-raised: oklch(94% 0.005 75);
+  --bg-card: oklch(100% 0 0);
+  --bg-inset: oklch(97.5% 0.004 75);
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.04), 0 8px 24px oklch(0% 0 0 / 0.06);
+  --ambient: 16%;
+  --border: oklch(0% 0 0 / 0.08);
+  --border-strong: oklch(0% 0 0 / 0.15);
+  --text: oklch(18% 0.008 240);
+  --text-dim: oklch(48% 0.01 240);
+  --text-faint: oklch(62% 0.01 240);
+  /* amber reads too pale on near-white; darken for contrast */
+  --warn: oklch(55% 0.14 85);
+}

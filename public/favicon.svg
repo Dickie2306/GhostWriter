@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- GhostWriter mark, styled after michaeldickerson.dev's "MD." icon -->
+  <rect width="1024" height="1024" fill="#0c0e12"/>
+  <text x="96" y="645" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700"
+        font-size="418" letter-spacing="-6" fill="#e8e6e0">GW</text>
+  <circle cx="886" cy="636" r="46" fill="#f66bba"/>
+</svg>

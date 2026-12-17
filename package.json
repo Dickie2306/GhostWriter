@@ -1,0 +1,31 @@
+{
+  "name": "ghostwriter",
+  "version": "1.0.0",
+  "description": "Learns your writing voice from your blog posts & drafts new ones that sound like you!",
+  "license": "MIT",
+  "author": "Michael Dickerson",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dickie2306/GhostWriter.git"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "ingest": "node scripts/ingest.js",
+    "build": "vite build",
+    "dev": "vite",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "vite": "^8.1.4"
+  }
+}

@@ -1,0 +1,17 @@
+# Your writing never goes in the repo: corpus, voice profile, drafts,
+# templates, and built pages all live in data/.
+data/*
+!data/.gitkeep
+
+node_modules/
+dist/
+
+# Secrets
+.env
+server/.env
+
+# Local-only files
+HOW_TO_RUN.md
+Screenshots/
+.claude/
+.DS_Store

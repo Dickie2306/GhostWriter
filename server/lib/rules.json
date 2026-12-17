@@ -1,0 +1,45 @@
+{
+  "_comment": "Hard-rule linter config. Edit freely; no code changes needed. Each rule: name, severity ('error' blocks display with a warning banner, 'warn' highlights), and either a regex 'pattern' (+ optional 'flags', default 'g') or a special 'type'. Special types: 'sentence_length' with 'max_words'.",
+  "rules": [
+    {
+      "name": "No em dashes. Ever. Not one.",
+      "severity": "error",
+      "pattern": "—"
+    },
+    {
+      "name": "No 'X; it is Y' semicolon constructions",
+      "severity": "error",
+      "pattern": ";\\s*(?:it|this|that|they)\\s+(?:is|are|was|were)\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "No narrative signal phrases",
+      "severity": "error",
+      "pattern": "\\b(?:it(?:['’]s| is| was)? worth noting|importantly|it should be said|one might argue|needless to say)\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "Sentence over 40 words (review)",
+      "severity": "warn",
+      "type": "sentence_length",
+      "max_words": 40
+    },
+    {
+      "name": "No bold markdown (voice profile: headers only)",
+      "severity": "error",
+      "pattern": "\\*\\*[^*\\n]+\\*\\*"
+    },
+    {
+      "name": "Hedging qualifier (voice profile prohibition; check context)",
+      "severity": "warn",
+      "pattern": "\\b(?:perhaps|somewhat|sort of|kind of|might)\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "Academic connective (voice profile prohibition)",
+      "severity": "warn",
+      "pattern": "\\b(?:moreover|furthermore|thus|hence|consequently)\\b",
+      "flags": "gi"
+    }
+  ]
+}
